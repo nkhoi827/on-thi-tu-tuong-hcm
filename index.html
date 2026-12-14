@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="kahoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTHCM! Arena — Ôn Tập & Thi Thử 45p Tư Tưởng Hồ Chí Minh</title>
+  <meta name="description" content="Web ôn tập trắc nghiệm 300 câu, đề cương tự luận và thi thử 45 phút môn Tư tưởng Hồ Chí Minh phong cách Kahoot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative Kahoot geometric backdrop -->
+  <div class="arena-backdrop" aria-hidden="true">
+    <span class="geo geo-1"></span>
+    <span class="geo geo-2"></span>
+    <span class="geo geo-3"></span>
+    <span class="geo geo-4"></span>
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="brand-home-btn" title="Về sảnh chính">
+        <span class="brand-logo">TTHCM!</span>
+        <span class="brand-sub">Arena</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-pill active" data-tab="practice">
+          <span class="nav-ico">🎮</span>
+          <span>Ôn Kahoot</span>
+        </button>
+        <button type="button" class="nav-pill" data-tab="exam">
+          <span class="nav-ico">⏱️</span>
+          <span>Thi Thử 45p</span>
+        </button>
+        <button type="button" class="nav-pill" data-tab="essay">
+          <span class="nav-ico">📝</span>
+          <span>Tự Luận</span>
+        </button>
+        <button type="button" class="nav-pill" data-tab="bank">
+          <span class="nav-ico">📚</span>
+          <span>300 Câu</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="stat-chip" title="Chuỗi trả lời đúng & Điểm tích lũy">
+          <span>🔥 <strong id="hdr-streak">0</strong></span>
+          <span class="chip-sep">|</span>
+          <span>⭐ <strong id="hdr-score">0</strong></span>
+        </div>
+        <button type="button" class="icon-btn" id="sound-toggle-btn" title="Bật/Tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="Đổi giao diện Sân khấu Tím / Đọc Sáng" aria-label="Đổi giao diện">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-root" class="app-root"></main>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Data Scripts -->
+  <script src="data/questions.js"></script>
+  <script src="data/essays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
