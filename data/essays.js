@@ -18,7 +18,7 @@ window.TTHCM_ESSAYS_CORE = [
     quotes: [
       "Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại đoàn kết.",
       "Đoàn kết là sức mạnh, là then chốt của thành công.",
-      "Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn."
+      "Dân ta có một lòng nồng nàn yêu nước. Đó là một truyền thống quý báu của ta."
     ],
     sections: [
       {
@@ -252,11 +252,11 @@ window.TTHCM_ESSAY_OUTLINE = [
       {
         heading: "II. Quá trình hình thành và phát triển (5 giai đoạn trọng tâm)",
         items: [
-          "• Giai đoạn 1 (Từ ngày 05/06/1911 trở về trước): Hình thành tư tưởng yêu nước và có chí hướng tìm con đường cứu nước mới.",
-          "• Giai đoạn 2 (Từ ngày 06/06/1911 đến 30/12/1920): Hình thành tư tưởng cứu nước, giải phóng dân tộc Việt Nam theo con đường cách mạng vô sản (đọc Sơ thảo Luận cương Lênin 7/1920, tham gia sáng lập ĐCS Pháp 12/1920).",
-          "• Giai đoạn 3 (Từ ngày 31/12/1920 đến 03/02/1930): Hình thành những nội dung cơ bản tư tưởng về cách mạng Việt Nam (Bản án chế độ thực dân Pháp 1925, Hội VN Cách mạng Thanh niên 1925, Đường Kách mệnh 1927, Cương lĩnh chính trị đầu tiên 2/1930).",
-          "• Giai đoạn 4 (Từ ngày 04/02/1930 đến 28/01/1941): Vượt qua thử thách, giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn, sáng tạo.",
-          "• Giai đoạn 5 (Từ ngày 29/01/1941 đến 02/09/1969): Tư tưởng Hồ Chí Minh tiếp tục phát triển, soi đường cho sự nghiệp cách mạng của Đảng và nhân dân ta (Cách mạng Tháng Tám 1945, kháng chiến chống Pháp, chống Mỹ và Di chúc 1969)."
+          "Giai đoạn 1 (Từ ngày 05/06/1911 trở về trước): Hình thành tư tưởng yêu nước và có chí hướng tìm con đường cứu nước mới.",
+          "Giai đoạn 2 (Từ ngày 06/06/1911 đến 30/12/1920): Hình thành tư tưởng cứu nước, giải phóng dân tộc Việt Nam theo con đường cách mạng vô sản (đọc Sơ thảo Luận cương Lênin 7/1920, tham gia sáng lập ĐCS Pháp 12/1920).",
+          "Giai đoạn 3 (Từ ngày 31/12/1920 đến 03/02/1930): Hình thành những nội dung cơ bản tư tưởng về cách mạng Việt Nam (Bản án chế độ thực dân Pháp 1925, Hội VN Cách mạng Thanh niên 1925, Đường Kách mệnh 1927, Cương lĩnh chính trị đầu tiên 2/1930).",
+          "Giai đoạn 4 (Từ ngày 04/02/1930 đến 28/01/1941): Vượt qua thử thách, giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn, sáng tạo.",
+          "Giai đoạn 5 (Từ ngày 29/01/1941 đến 02/09/1969): Tư tưởng Hồ Chí Minh tiếp tục phát triển, soi đường cho sự nghiệp cách mạng của Đảng và nhân dân ta (Cách mạng Tháng Tám 1945, kháng chiến chống Pháp, chống Mỹ và Di chúc 1969)."
         ]
       }
     ]

@@ -1288,7 +1288,7 @@
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-gold btn-sm" id="random-essay-btn">🎲 Bốc Ngẫu Nhiên 1 Câu</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="toggle-all-essays-btn">👁️ Mở / Đóng Tất Cả Dàn Ý</button>
+          ${essaySubTab === "core" ? `<button type="button" class="btn btn-ghost btn-sm" id="toggle-all-essays-btn">👁️ Mở / Đóng Tất Cả Dàn Ý</button>` : ""}
         </div>
       </div>
 
@@ -1314,14 +1314,17 @@
       }, 60);
       showToast(`🎲 Bốc trúng Câu ${pick.number}! Hãy thử tự nháp trước khi mở đáp án.`);
     };
-    document.getElementById("toggle-all-essays-btn").onclick = () => {
-      essaySubTab = "core";
-      const allOpen = ESSAYS_CORE.every((e) => essayRevealMap[e.id]);
-      ESSAYS_CORE.forEach((e) => {
-        essayRevealMap[e.id] = !allOpen;
-      });
-      render();
-    };
+    const toggleAllBtn = document.getElementById("toggle-all-essays-btn");
+    if (toggleAllBtn) {
+      toggleAllBtn.onclick = () => {
+        essaySubTab = "core";
+        const allOpen = ESSAYS_CORE.every((e) => essayRevealMap[e.id]);
+        ESSAYS_CORE.forEach((e) => {
+          essayRevealMap[e.id] = !allOpen;
+        });
+        render();
+      };
+    }
 
     if (essaySubTab === "core") {
       appRoot.querySelectorAll("[data-toggle-essay]").forEach((btn) => {
@@ -1437,12 +1440,12 @@
   }
 
   // --- 4. Question Bank View ---
-  function renderBankView() {
+  function getFilteredBankQuestions() {
     const qNorm = stripAccents(bankSearch.trim());
     const wrongSet = new Set(state.wrongIds);
     const bmSet = new Set(state.bookmarks);
 
-    const list = QUESTIONS.filter((q) => {
+    return QUESTIONS.filter((q) => {
       if (bankChapterFilter === "wrong" && !wrongSet.has(q.id)) return false;
       else if (bankChapterFilter === "bookmark" && !bmSet.has(q.id)) return false;
       else if (!["all", "wrong", "bookmark"].includes(bankChapterFilter) && q.chapter !== Number(bankChapterFilter)) return false;
@@ -1451,6 +1454,49 @@
       const hay = stripAccents(q.question + " " + q.options.join(" "));
       return hay.includes(qNorm);
     });
+  }
+
+  function renderBankListHtml(list) {
+    const bmSet = new Set(state.bookmarks);
+    if (list.length === 0) {
+      return `<div class="card" style="padding:24px; text-align:center; font-weight:700;">Không tìm thấy câu hỏi phù hợp.</div>`;
+    }
+    return list.map((q) => `
+      <article class="bank-item">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div>
+            <span class="chapter-badge chap-${q.chapter}">Chương ${q.chapter}</span>
+            <span class="q-num-pill">Câu ${q.number} (#${q.globalIndex})</span>
+          </div>
+          <button type="button" class="bookmark-btn ${bmSet.has(q.id) ? "saved" : ""}" data-bank-bm="${q.id}">
+            ${bmSet.has(q.id) ? "⭐ Đã lưu" : "☆ Lưu"}
+          </button>
+        </div>
+        <div style="font-weight:800; line-height:1.45;">${escapeHtml(q.question)}</div>
+        <div class="bank-opts">
+          ${q.options.map((opt, idx) => `
+            <div class="bank-opt ${bankShowAnswers && idx === q.correctIndex ? "answer-visible" : ""}">
+              <strong>${LETTERS[idx]}.</strong> ${escapeHtml(opt)}
+            </div>
+          `).join("")}
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function bindBankListEvents() {
+    appRoot.querySelectorAll("[data-bank-bm]").forEach((b) => {
+      b.onclick = () => {
+        toggleBookmark(b.dataset.bankBm);
+        render();
+      };
+    });
+  }
+
+  function renderBankView() {
+    const wrongSet = new Set(state.wrongIds);
+    const bmSet = new Set(state.bookmarks);
+    const list = getFilteredBankQuestions();
 
     appRoot.innerHTML = `
       <section class="bank-controls">
@@ -1469,47 +1515,25 @@
           <button type="button" class="filter-pill ${bankChapterFilter === "wrong" ? "active" : ""}" data-bf="wrong">🔥 Hay sai (${wrongSet.size})</button>
           <button type="button" class="filter-pill ${bankChapterFilter === "bookmark" ? "active" : ""}" data-bf="bookmark">⭐ Đã lưu (${bmSet.size})</button>
         </div>
-        <div style="margin-top:10px; font-size:0.83rem; font-weight:700; color:var(--text-muted);">
+        <div id="bank-result-count" style="margin-top:10px; font-size:0.83rem; font-weight:700; color:var(--text-muted);">
           Hiển thị ${list.length} câu hỏi
         </div>
       </section>
 
-      <div>
-        ${list.length === 0 ? `<div class="card" style="padding:24px; text-align:center; font-weight:700;">Không tìm thấy câu hỏi phù hợp.</div>` : ""}
-        ${list.map((q) => `
-          <article class="bank-item">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-              <div>
-                <span class="chapter-badge chap-${q.chapter}">Chương ${q.chapter}</span>
-                <span class="q-num-pill">Câu ${q.number} (#${q.globalIndex})</span>
-              </div>
-              <button type="button" class="bookmark-btn ${bmSet.has(q.id) ? "saved" : ""}" data-bank-bm="${q.id}">
-                ${bmSet.has(q.id) ? "⭐ Đã lưu" : "☆ Lưu"}
-              </button>
-            </div>
-            <div style="font-weight:800; line-height:1.45;">${escapeHtml(q.question)}</div>
-            <div class="bank-opts">
-              ${q.options.map((opt, idx) => `
-                <div class="bank-opt ${bankShowAnswers && idx === q.correctIndex ? "answer-visible" : ""}">
-                  <strong>${LETTERS[idx]}.</strong> ${escapeHtml(opt)}
-                </div>
-              `).join("")}
-            </div>
-          </article>
-        `).join("")}
+      <div id="bank-list-container">
+        ${renderBankListHtml(list)}
       </div>
     `;
 
     const sInput = document.getElementById("bank-search-input");
     sInput.oninput = () => {
-      const pos = sInput.selectionStart;
       bankSearch = sInput.value;
-      render();
-      const restored = document.getElementById("bank-search-input");
-      if (restored) {
-        restored.focus();
-        restored.setSelectionRange(pos, pos);
-      }
+      const filtered = getFilteredBankQuestions();
+      const countEl = document.getElementById("bank-result-count");
+      const listEl = document.getElementById("bank-list-container");
+      if (countEl) countEl.textContent = `Hiển thị ${filtered.length} câu hỏi`;
+      if (listEl) listEl.innerHTML = renderBankListHtml(filtered);
+      bindBankListEvents();
     };
     document.getElementById("bank-toggle-ans").onclick = () => {
       bankShowAnswers = !bankShowAnswers;
@@ -1521,12 +1545,7 @@
         render();
       };
     });
-    appRoot.querySelectorAll("[data-bank-bm]").forEach((b) => {
-      b.onclick = () => {
-        toggleBookmark(b.dataset.bankBm);
-        render();
-      };
-    });
+    bindBankListEvents();
   }
 
   // ========================================================================
