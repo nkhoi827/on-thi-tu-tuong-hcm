@@ -6,6 +6,7 @@ window.TTHCM_ESSAYS_CORE = [
     number: 1,
     chapter: 5,
     chapterLabel: "Chương 5",
+    shortTitle: "Vai trò của đại đoàn kết toàn dân tộc",
     question: "Phân tích quan điểm của Hồ Chí Minh về vai trò của khối đại đoàn kết toàn dân tộc.",
     keywords: [
       "Ý nghĩa chiến lược, quyết định thành công của cách mạng",
@@ -44,6 +45,7 @@ window.TTHCM_ESSAYS_CORE = [
     number: 2,
     chapter: 5,
     chapterLabel: "Chương 5",
+    shortTitle: "Điều kiện đại đoàn kết & Vận dụng đổi mới",
     question: "Hãy làm rõ những quan điểm của Hồ Chí Minh về điều kiện để xây dựng khối đại đoàn kết toàn dân tộc. Trong công cuộc đổi mới hiện nay, chúng ta vận dụng và phát triển quan điểm đó như thế nào?",
     keywords: [
       "Lấy lợi ích chung làm điểm quy tụ, tôn trọng lợi ích khác biệt chính đáng",
@@ -83,6 +85,7 @@ window.TTHCM_ESSAYS_CORE = [
     number: 3,
     chapter: 5,
     chapterLabel: "Chương 5",
+    shortTitle: "Phương thức xây dựng khối đại đoàn kết",
     question: "Trình bày các phương thức xây dựng khối đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh.",
     keywords: [
       "Làm tốt công tác vận động quần chúng (Dân vận)",
@@ -125,6 +128,7 @@ window.TTHCM_ESSAYS_CORE = [
     number: 4,
     chapter: 5,
     chapterLabel: "Chương 5",
+    shortTitle: "Sự cần thiết phải đoàn kết quốc tế",
     question: "Hãy làm rõ quan điểm của Hồ Chí Minh về sự cần thiết phải đoàn kết quốc tế.",
     keywords: [
       "Kết hợp sức mạnh dân tộc với sức mạnh thời đại",
@@ -161,6 +165,7 @@ window.TTHCM_ESSAYS_CORE = [
     number: 5,
     chapter: 5,
     chapterLabel: "Chương 5",
+    shortTitle: "Nguyên tắc cơ bản của đoàn kết quốc tế",
     question: "Phân tích những nội dung cơ bản về nguyên tắc đoàn kết quốc tế theo tư tưởng Hồ Chí Minh.",
     keywords: [
       "Đoàn kết trên cơ sở thống nhất mục tiêu và lợi ích; có lý, có tình",
@@ -179,9 +184,9 @@ window.TTHCM_ESSAYS_CORE = [
         title: "1. Đoàn kết trên cơ sở thống nhất mục tiêu và lợi ích; có lý, có tình",
         points: [
           "Để đoàn kết quốc tế bền vững phải tìm được điểm tương đồng về mục tiêu và lợi ích giữa cách mạng Việt Nam với các lực lượng cách mạng, tiến bộ trên thế giới:",
-          "• Với phong trào cộng sản và công nhân quốc tế: Giương cao ngọn cờ độc lập dân tộc gắn liền với chủ nghĩa xã hội, thực hiện đoàn kết gắn bó trên nền tảng chủ nghĩa Mác - Lênin và chủ nghĩa quốc tế vô sản, vừa có lý (tuân thủ nguyên tắc), vừa có tình (thủy chung, tôn trọng lẫn nhau).",
-          "• Với các dân tộc trên thế giới: Giương cao ngọn cờ độc lập, tự do và quyền bình đẳng giữa các dân tộc; tôn trọng chủ quyền, không can thiệp công việc nội bộ (nguyên tắc 'Làm bạn với tất cả mọi nước dân chủ và không gây thù oán với một ai').",
-          "• Với các lực lượng tiến bộ trên thế giới: Giương cao ngọn cờ hòa bình trong công lý, chống chiến tranh xâm lược, bảo vệ quyền tự quyết của các dân tộc."
+          "Với phong trào cộng sản và công nhân quốc tế: Giương cao ngọn cờ độc lập dân tộc gắn liền với chủ nghĩa xã hội, thực hiện đoàn kết gắn bó trên nền tảng chủ nghĩa Mác - Lênin và chủ nghĩa quốc tế vô sản, vừa có lý (tuân thủ nguyên tắc), vừa có tình (thủy chung, tôn trọng lẫn nhau).",
+          "Với các dân tộc trên thế giới: Giương cao ngọn cờ độc lập, tự do và quyền bình đẳng giữa các dân tộc; tôn trọng chủ quyền, không can thiệp công việc nội bộ (nguyên tắc 'Làm bạn với tất cả mọi nước dân chủ và không gây thù oán với một ai').",
+          "Với các lực lượng tiến bộ trên thế giới: Giương cao ngọn cờ hòa bình trong công lý, chống chiến tranh xâm lược, bảo vệ quyền tự quyết của các dân tộc."
         ]
       },
       {
@@ -198,6 +203,7 @@ window.TTHCM_ESSAYS_CORE = [
     number: 6,
     chapter: 3,
     chapterLabel: "Chương 3",
+    shortTitle: "Luận điểm Độc lập, tự do là quyền thiêng liêng",
     question: "Phân tích quá trình hình thành luận điểm: \"Vấn đề Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc\" trong tư tưởng Hồ Chí Minh.",
     keywords: [
       "Cơ sở: Lịch sử dựng nước, giữ nước của dân tộc Việt Nam",
@@ -223,11 +229,11 @@ window.TTHCM_ESSAYS_CORE = [
       {
         title: "2. Quá trình hình thành và phát triển qua các dấu mốc lịch sử",
         points: [
-          "• Năm 1919 (Hội nghị Vécxây, Pháp): Thay mặt nhóm người Việt Nam yêu nước tại Pháp, Nguyễn Ái Quốc gửi 'Bản Yêu sách của nhân dân An Nam' (8 điểm) với hai nội dung cốt lõi là đòi quyền bình đẳng về mặt pháp lý và đòi các quyền tự do, dân chủ cho nhân dân.",
-          "• Năm 1930 (Chánh cương vắn tắt của Đảng): Xác định mục tiêu chiến lược hàng đầu của cách mạng Việt Nam là đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập.",
-          "• Năm 1945 (Tuyên ngôn Độc lập 2/9/1945): Khẳng định trước toàn thế giới quyền bình đẳng, quyền sống, quyền sung sướng và quyền tự do của dân tộc Việt Nam: 'Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy!'.",
-          "• Năm 1946 (Lời kêu gọi Toàn quốc kháng chiến 19/12/1946): Khi thực dân Pháp quay lại xâm lược, Người hiệu triệu ý chí quyết tử cho Tổ quốc quyết sinh: 'Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ!'.",
-          "• Thời kỳ kháng chiến chống Mỹ (1965–1966): Trước cuộc chiến tranh xâm lược tàn bạo của đế quốc Mỹ, tư tưởng ấy được đúc kết thành chân lý bất hủ mang tầm thời đại: 'Không có gì quý hơn độc lập, tự do' (Lời kêu gọi 17/7/1966)."
+          "Năm 1919 (Hội nghị Vécxây, Pháp): Thay mặt nhóm người Việt Nam yêu nước tại Pháp, Nguyễn Ái Quốc gửi 'Bản Yêu sách của nhân dân An Nam' (8 điểm) với hai nội dung cốt lõi là đòi quyền bình đẳng về mặt pháp lý và đòi các quyền tự do, dân chủ cho nhân dân.",
+          "Năm 1930 (Chánh cương vắn tắt của Đảng): Xác định mục tiêu chiến lược hàng đầu của cách mạng Việt Nam là đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập.",
+          "Năm 1945 (Tuyên ngôn Độc lập 2/9/1945): Khẳng định trước toàn thế giới quyền bình đẳng, quyền sống, quyền sung sướng và quyền tự do của dân tộc Việt Nam: 'Nước Việt Nam có quyền hưởng tự do và độc lập, và sự thật đã thành một nước tự do độc lập. Toàn thể dân tộc Việt Nam quyết đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững quyền tự do, độc lập ấy!'.",
+          "Năm 1946 (Lời kêu gọi Toàn quốc kháng chiến 19/12/1946): Khi thực dân Pháp quay lại xâm lược, Người hiệu triệu ý chí quyết tử cho Tổ quốc quyết sinh: 'Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ!'.",
+          "Thời kỳ kháng chiến chống Mỹ (1965–1966): Trước cuộc chiến tranh xâm lược tàn bạo của đế quốc Mỹ, tư tưởng ấy được đúc kết thành chân lý bất hủ mang tầm thời đại: 'Không có gì quý hơn độc lập, tự do' (Lời kêu gọi 17/7/1966)."
         ]
       }
     ]
@@ -237,6 +243,7 @@ window.TTHCM_ESSAYS_CORE = [
 window.TTHCM_ESSAY_OUTLINE = [
   {
     chapter: 2,
+    shortTitle: "Cơ sở & 5 giai đoạn hình thành TTHCM",
     title: "CHƯƠNG 2. Cơ sở, quá trình hình thành và phát triển Tư tưởng Hồ Chí Minh",
     blocks: [
       {
@@ -263,6 +270,7 @@ window.TTHCM_ESSAY_OUTLINE = [
   },
   {
     chapter: 3,
+    shortTitle: "Độc lập dân tộc & Chủ nghĩa xã hội",
     title: "CHƯƠNG 3. Tư tưởng Hồ Chí Minh về Độc lập dân tộc và Chủ nghĩa xã hội",
     blocks: [
       {
@@ -288,6 +296,7 @@ window.TTHCM_ESSAY_OUTLINE = [
   },
   {
     chapter: 4,
+    shortTitle: "Đảng Cộng sản VN & Nhà nước của dân",
     title: "CHƯƠNG 4. Tư tưởng Hồ Chí Minh về Đảng CSVN và Nhà nước của dân, do dân, vì dân",
     blocks: [
       {
@@ -311,6 +320,7 @@ window.TTHCM_ESSAY_OUTLINE = [
   },
   {
     chapter: 5,
+    shortTitle: "Đại đoàn kết dân tộc & Đoàn kết quốc tế",
     title: "CHƯƠNG 5. Tư tưởng Hồ Chí Minh về Đại đoàn kết toàn dân tộc & Đoàn kết quốc tế",
     blocks: [
       {

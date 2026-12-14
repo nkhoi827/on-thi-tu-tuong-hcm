@@ -1,0 +1,37 @@
+{
+  "projectId": "15896158249163058670",
+  "title": "TTHCM — Minimalist Kahoot & Exam Prep",
+  "designSystem": "assets/3121753276012967766",
+  "screens": [
+    {
+      "slug": "01-lobby-minimal",
+      "screenId": "a95bc505d4ea4f0a8e3eaf1e70b04e34",
+      "deviceType": "DESKTOP",
+      "title": "Sảnh Ôn Tập Cô Đọng"
+    },
+    {
+      "slug": "02-kahoot-stage-desktop",
+      "screenId": "572f0c91a802423aa13daedee20e6d11",
+      "deviceType": "DESKTOP",
+      "title": "Sân Khấu Kahoot Tập Trung"
+    },
+    {
+      "slug": "03-exam-45m-room",
+      "screenId": "8d16b7c0c7d04c7eb8fd9199dda06b86",
+      "deviceType": "DESKTOP",
+      "title": "Phòng Thi Thử 45 Phút Tinh Gọn"
+    },
+    {
+      "slug": "04-essay-editorial",
+      "screenId": "f7f5bc9024784cc5a99df68ef575187a",
+      "deviceType": "DESKTOP",
+      "title": "Không Gian Tự Luận Editorial"
+    },
+    {
+      "slug": "05-kahoot-stage-mobile",
+      "screenId": "8769f52bd3024e21b91f93a4215136aa",
+      "deviceType": "MOBILE",
+      "title": "Sân Khấu Kahoot Bản Mobile"
+    }
+  ]
+}

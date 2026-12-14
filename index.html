@@ -1,73 +1,80 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="kahoot">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TTHCM! Arena — Ôn Tập & Thi Thử 45p Tư Tưởng Hồ Chí Minh</title>
-  <meta name="description" content="Web ôn tập trắc nghiệm 300 câu, đề cương tự luận và thi thử 45 phút môn Tư tưởng Hồ Chí Minh phong cách Kahoot." />
+  <title>TTHCM — Ôn tập & Thi thử 45p Tư tưởng Hồ Chí Minh</title>
+  <meta name="description" content="Ôn tập trắc nghiệm 300 câu phong cách Kahoot, thi thử 45 phút và đề cương tự luận môn Tư tưởng Hồ Chí Minh." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Decorative Kahoot geometric backdrop -->
-  <div class="arena-backdrop" aria-hidden="true">
-    <span class="geo geo-1"></span>
-    <span class="geo geo-2"></span>
-    <span class="geo geo-3"></span>
-    <span class="geo geo-4"></span>
-  </div>
-
-  <!-- Confetti canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Top Navigation Header -->
-  <header class="topbar">
+  <!-- Slim Global Top Navigation (Hidden in Fullscreen Kahoot & Exam Modes) -->
+  <header class="topbar" id="global-topbar">
     <div class="topbar-inner">
-      <button type="button" class="brand-btn" id="brand-home-btn" title="Về sảnh chính">
-        <span class="brand-logo">TTHCM!</span>
-        <span class="brand-sub">Arena</span>
+      <button type="button" class="brand-wordmark" id="brand-home-btn" title="Về trang chủ ôn tập">
+        TTHCM
       </button>
 
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <button type="button" class="nav-pill active" data-tab="practice">
-          <span class="nav-ico">🎮</span>
-          <span>Ôn Kahoot</span>
-        </button>
-        <button type="button" class="nav-pill" data-tab="exam">
-          <span class="nav-ico">⏱️</span>
-          <span>Thi Thử 45p</span>
-        </button>
-        <button type="button" class="nav-pill" data-tab="essay">
-          <span class="nav-ico">📝</span>
-          <span>Tự Luận</span>
-        </button>
-        <button type="button" class="nav-pill" data-tab="bank">
-          <span class="nav-ico">📚</span>
-          <span>300 Câu</span>
-        </button>
+      <nav class="topbar-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="tab-link active" data-tab="practice">Ôn tập</button>
+        <button type="button" class="tab-link" data-tab="exam">Thi thử 45p</button>
+        <button type="button" class="tab-link" data-tab="essay">Tự luận</button>
+        <button type="button" class="tab-link" data-tab="bank">Tra cứu 300 câu</button>
       </nav>
 
-      <div class="topbar-actions">
-        <div class="stat-chip" title="Chuỗi trả lời đúng & Điểm tích lũy">
-          <span>🔥 <strong id="hdr-streak">0</strong></span>
-          <span class="chip-sep">|</span>
-          <span>⭐ <strong id="hdr-score">0</strong></span>
+      <div class="topbar-utilities">
+        <button type="button" class="utility-btn" id="sound-toggle-btn" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh"></button>
+        <button type="button" class="utility-btn" id="global-settings-btn" aria-label="Cài đặt ôn tập" aria-expanded="false" title="Cài đặt"></button>
+
+        <div class="popover-panel hidden" id="global-settings-popover" role="dialog" aria-label="Tùy chọn ôn tập">
+          <div class="popover-title">Tùy chọn ôn tập</div>
+          <label class="popover-row">
+            <span>Xáo trộn thứ tự câu</span>
+            <input type="checkbox" id="g-pref-shuffle-q" />
+          </label>
+          <label class="popover-row">
+            <span>Xáo trộn đáp án</span>
+            <input type="checkbox" id="g-pref-shuffle-opts" />
+          </label>
+          <label class="popover-row">
+            <span>Tự chuyển câu khi đúng</span>
+            <input type="checkbox" id="g-pref-auto-next" />
+          </label>
+          <label class="popover-row">
+            <span>Đếm ngược mỗi câu</span>
+            <select id="g-pref-speed-timer" class="popover-select">
+              <option value="0">Tắt</option>
+              <option value="20">20 giây</option>
+              <option value="30">30 giây</option>
+            </select>
+          </label>
+          <div class="popover-divider"></div>
+          <label class="popover-row">
+            <span>Giao diện tối</span>
+            <input type="checkbox" id="g-pref-dark-mode" />
+          </label>
         </div>
-        <button type="button" class="icon-btn" id="sound-toggle-btn" title="Bật/Tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
-        <button type="button" class="icon-btn" id="theme-toggle-btn" title="Đổi giao diện Sân khấu Tím / Đọc Sáng" aria-label="Đổi giao diện">🌙</button>
       </div>
     </div>
+
+    <!-- Mobile Tab Strip -->
+    <nav class="mobile-tabs" aria-label="Điều hướng di động">
+      <button type="button" class="tab-link active" data-tab="practice">Ôn tập</button>
+      <button type="button" class="tab-link" data-tab="exam">Thi thử 45p</button>
+      <button type="button" class="tab-link" data-tab="essay">Tự luận</button>
+      <button type="button" class="tab-link" data-tab="bank">300 câu</button>
+    </nav>
   </header>
 
-  <!-- Main Workspace -->
-  <main id="app-root" class="app-root"></main>
+  <main id="app-root" class="app-main"></main>
 
-  <!-- Toast Notification -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- Data Scripts -->
   <script src="data/questions.js"></script>
   <script src="data/essays.js"></script>
   <script src="app.js"></script>
